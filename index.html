@@ -28,7 +28,7 @@ button{color:#130e09;border:none;background:#ff890d;border-radius:6px;padding:.7
  try{
    const bytes=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
    const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
-   const res=await fetch('./board.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+   const res=await fetch('./board.bin',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});
    if(!res.ok)throw Error('Could not load');
    const data=new Uint8Array(await res.arrayBuffer());
    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
